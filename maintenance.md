@@ -87,9 +87,10 @@ The fingerprint must be the one in the secret `GPG_PRIVATE_KEY` and in the key o
    `K` is the directory of the restored key.
 4. Replace the secret `GPG_PRIVATE_KEY` of the environment `signing` with the export:
    `GNUPGHOME=$K gpg --armor --export-secret-keys FINGERPRINT`.
-5. Run the workflow "Publish". The site gets the new `pasteless.asc`. A tester that has the old
-   key must import the new one: `sudo dnf clean all`, then the next `dnf` command asks to confirm
-   the key. Renew early, and tell the testers.
+5. Run the workflow "Publish". The site gets the new `pasteless.asc`. The testers do nothing: the
+   fingerprint does not change, and dnf5 accepts the metadata that the renewed key signs, even when
+   the copy of the key of the tester has expired. We tested this on 2026-12-03 with a simulated date.
+   We did not test dnf 4.
 
 ### The key is lost or stolen
 

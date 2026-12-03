@@ -1,0 +1,8 @@
+[pasteless]
+name=Pasteless
+baseurl=https://rpm.pasteless.dev/
+enabled=1
+# The metadata is signed. It has the SHA-256 of each package. The packages have no signature.
+repo_gpgcheck=1
+gpgcheck=0
+gpgkey=https://rpm.pasteless.dev/pasteless.asc

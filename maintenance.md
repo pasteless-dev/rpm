@@ -10,7 +10,7 @@ This repository has its own signing key and its own token. It does not use those
 To run it by hand, for example after a failed run, open Actions here, choose "Publish", and click
 "Run workflow". Or run `gh workflow run publish.yml -R pasteless-dev/rpm`.
 
-The site has the `.rpm` files of all the releases. The script checks each one against
+The site has the `.rpm` files of the newest 10 releases. A release adds about 13 MB, and a Pages site is limited to about 1 GB, so the script takes the newest 10 (`--limit` in `build.sh`). The older files stay on the releases of `pasteless`. The script checks each one against
 `SHA256SUMS` before it builds the index.
 
 ## Set up (once)

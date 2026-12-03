@@ -4,7 +4,7 @@
 # Usage: build.sh SITE KEY
 #
 # SITE is a new directory. KEY is the fingerprint of the signing key. gpg must
-# hold the secret key. The script takes the .rpm files of all the releases of
+# hold the secret key. The script takes the .rpm files of the newest 10 releases of
 # pasteless-dev/pasteless, and it checks each file against SHA256SUMS.
 set -eu
 
@@ -16,7 +16,7 @@ mkdir "$site"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-for tag in $(gh release list -R "$repo" --limit 100 --json tagName --jq '.[].tagName'); do
+for tag in $(gh release list -R "$repo" --limit 10 --json tagName --jq '.[].tagName'); do
 	mkdir "$tmp/$tag"
 	gh release download "$tag" -R "$repo" -D "$tmp/$tag"
 	(cd "$tmp/$tag" && sha256sum -c SHA256SUMS)

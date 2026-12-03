@@ -21,7 +21,7 @@ The first time, dnf shows the key of the repository and asks you to confirm it. 
 fingerprint must be this one (if not, answer no)
 
 ```
-FINGERPRINT: set it when the key is made
+89BF 09BA E58F 4875 F1BC  3EED 699A 25AB 7423 A3B4
 ```
 
 The repository signs its metadata. The metadata has the SHA-256 of each package. The

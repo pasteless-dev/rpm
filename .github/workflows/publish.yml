@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: signing # holds the secrets, and allows only the branch main
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: import the signing key
         env:
           GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
@@ -30,10 +30,9 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends createrepo-c
       - name: build the repository
         env:
-          # A token that reads the releases of pasteless, which is private for now.
-          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          GH_TOKEN: ${{ github.token }} # the releases of pasteless are public
         run: ./build.sh site "$KEY"
-      - uses: actions/upload-pages-artifact@v5
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: site
 
@@ -48,4 +47,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

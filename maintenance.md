@@ -27,19 +27,20 @@ The site has the `.rpm` files of the newest 10 releases. A release adds about 13
    Make the backup of the key (see "The backup of the key").
 2. **Make the environment.** In Settings, Environments, make `signing`. Allow only the branch `main`.
    Add the secret `GPG_PRIVATE_KEY` to it, with the output of the second command.
-3. **Make a token for the releases** (while `pasteless` is private). In your GitHub settings, Developer
-   settings, make a fine-grained token. The owner is `pasteless-dev`, the only repository is
-   `pasteless`, and the only permission is "Contents: read-only". Add it to the environment
-   `signing` as the secret `RELEASES_TOKEN`. When `pasteless` is public, delete the secret and the
-   line `GH_TOKEN` in the workflow, and use `github.token`.
-4. **Make the token that starts the workflow.** In `pasteless`, add the secret `RPM_TRIGGER_TOKEN`. It is a
+3. **Make the token that starts the workflow.** In `pasteless`, add the secret `RPM_TRIGGER_TOKEN`. It is a
    fine-grained token, with the owner `pasteless-dev`, the only repository `rpm`, and the only
    permission "Actions: read and write". It expires: make a new one before that date. When it
    has expired, the release works and its last step fails. Then run the workflow by hand.
-5. **Turn on Pages.** In Settings, Pages, set the source to "GitHub Actions". Set the custom
+4. **Turn on Pages.** In Settings, Pages, set the source to "GitHub Actions". Set the custom
    domain to `rpm.pasteless.dev`, and turn on "Enforce HTTPS".
-6. **Add the DNS record.** `rpm.pasteless.dev` is a `CNAME` to `pasteless-dev.github.io`.
-7. **Run the workflow** as in "Publish a release".
+5. **Add the DNS record.** `rpm.pasteless.dev` is a `CNAME` to `pasteless-dev.github.io`.
+6. **Run the workflow** as in "Publish a release".
+
+## The actions
+
+The workflow pins each action to a commit. The comment has the tag. A pin does not update by
+itself. To update one, read the commit of the new tag with `gh api repos/actions/NAME/git/ref/tags/TAG`,
+and replace the commit in `.github/workflows/publish.yml`.
 
 ## The backup of the key
 
